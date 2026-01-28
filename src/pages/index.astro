@@ -1,16 +1,45 @@
 ---
-
+import Layout from "../layout/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import IndexMainContent from "../components/IndexMainContent.astro";
+import ExploreMobile from "../components/btn/ExploreMobile.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+	<Header />
+
+	<div class="index-flex">
+		<IndexMainContent />
+		<ExploreMobile />
+	</div>
+	<div class="planet-bg" aria-hidden="true"></div>
+</Layout>
+
+<style>
+	.planet-bg {
+		z-index: -1;
+		position: fixed;
+		right: 0px;
+		bottom: -50px;
+
+		inline-size: 100%;
+		block-size: 38rem;
+		background: url("/backgrounds/earth.webp") no-repeat center / cover;
+
+		pointer-events: none;
+	}
+	@media screen and (min-width: 1440px) {
+		.index-flex {
+			display: flex;
+			flex-direction: row;
+			justify-content: flex-end;
+		}
+
+		.planet-bg {
+			background: url("/backgrounds/earth.webp") no-repeat center / contain;
+			bottom: 0px;
+			left: 400px;
+			transform: rotate(-90deg);
+		}
+	}
+</style>

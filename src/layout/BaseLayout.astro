@@ -1,0 +1,84 @@
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
+
+<style>
+    @font-face {
+        font-family: "Barlow";
+        src: url("/fonts/BarlowCondensed.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Bellefair";
+        src: url("/fonts/Bellefair.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+    }
+    :root {
+        font-size: 14px;
+        --blue900: #0b0d17;
+        --blue300: #d0d6f9;
+        --white: white;
+
+        --basefontFamily: Bellefair, Helvetica, sans-serif;
+        --secoundaryfontFamily: Barlow, Helvetica, sans-serif;
+        --headLine1: normal 9rem/normal var(--basefontFamily);
+        --headLine2: normal 6.25rem/normal var(--basefontFamily);
+        --headLine3: normal 3.5rem/normal var(--basefontFamily);
+        --headLine4: normal 2rem/normal var(--basefontFamily);
+        --headLine5: normal 1.75rem/normal var(--secoundaryfontFamily);
+        --headLine6: normal 1.75rem/normal var(--basefontFamily);
+        --headLine7: normal 0.875rem/normal var(--secoundaryfontFamily);
+        --headLine8: normal 1rem/normal var(--secoundaryfontFamily);
+        --headLine9: normal 1.125rem/normal var(--secoundaryfontFamily);
+
+        --spacing1: 8rem;
+        --spacing2: 6rem;
+        --spacing3: 5rem;
+        --spacing4: 4rem;
+        --spacing5: 3rem;
+        --spacing6: 2.5rem;
+        --spacing7: 2rem;
+
+        --spacing8: 1.5rem;
+        --spacing9: 1rem;
+        --spacing10: 0.75rem;
+        --spacing11: 0.5rem;
+        --spacing12: 0.25rem;
+        --spacing13: 0.125rem;
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--basefontFamily);
+        background-image: url("/backgrounds/stars.png");
+
+        background-repeat: no-repeat, no-repeat;
+        background-size: 100%;
+
+        color: var(--white);
+        position: relative;
+    }
+
+
+    @media screen and (min-width: 1440px) {
+        :root {
+            font-size: 18px;
+        }
+
+
+    }
+    
+</style>

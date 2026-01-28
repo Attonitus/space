@@ -1,0 +1,227 @@
+---
+import { destinations } from "../../data/data";
+
+const { name, description, distance, travelTime, image } = Astro.props;
+---
+
+<main class="destination-animated" id="destinationAnimated">
+    <div class="destination_planet">
+        <img id="planetImage" width="200" src={image} alt="" />
+    </div>
+
+    <div class="destination_info">
+        <div class="planet-selection-div">
+            <ul class="planet-tabs">
+                {
+                    destinations.map((planet) => (
+                        <li
+                            data-name={planet.name}
+                            data-description={planet.description}
+                            data-distance={planet.distance}
+                            data-travel={planet.travelTime}
+                            data-image={planet.image}
+                        >
+                            {planet.name}
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <div id="planetName" class="destination-name">
+            <h3 id="planetNameTitle">{name}</h3>
+        </div>
+
+        <div id="planetDescription" class="destination-description">
+            <p id="planetDescriptionTitle">{description}</p>
+        </div>
+
+        <div class="destination-div">
+            <div class="destination-distant">
+                <h3>AVG. DISTANCE</h3>
+                <h3 id="planetDistance">{distance}</h3>
+            </div>
+
+            <div class="destination-travel">
+                <h3>EST. TRAVEL TIME</h3>
+                <h3 id="planetTravel">{travelTime}</h3>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const animated = document.getElementById("destinationAnimated");
+
+    document.querySelectorAll(".planet-tabs li").forEach((tab: any) => {
+        tab.addEventListener("click", () => {
+            animated!.classList.add("fade-out");
+            animated!.classList.remove("fade-in");
+
+            setTimeout(() => {
+                document.getElementById("planetNameTitle")!.textContent =
+                    tab.dataset.name;
+
+                document.getElementById("planetDescriptionTitle")!.textContent =
+                    tab.dataset.description;
+
+                document.getElementById("planetDistance")!.textContent =
+                    tab.dataset.distance;
+
+                document.getElementById("planetTravel")!.textContent =
+                    tab.dataset.travel;
+
+                const planetImage: any = document.getElementById("planetImage");
+                planetImage.src = tab.dataset.image;
+
+                animated!.classList.remove("fade-out");
+                animated!.classList.add("fade-in");
+            }, 200); // coincidir css
+        });
+    });
+</script>
+
+<style>
+    .destination-animated {
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .destination-animated.fade-out {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    .destination-animated.fade-in {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .destination_planet {
+        display: flex;
+        justify-content: center;
+        inline-size: 13rem;
+        margin: auto;
+    }
+
+    .destination_info {
+        padding: var(--spacing8);
+    }
+
+    .planet-tabs {
+        padding: 0;
+        display: flex;
+        gap: var(--spacing5);
+        list-style: none;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .planet-tabs li {
+        font: var(--headLine8);
+        border-block-end: var(--spacing12) solid transparent;
+        padding-block-end: var(--spacing8);
+        transition: border 0.5s;
+        &:hover {
+            border-block-end: var(--spacing12) solid white;
+            cursor: pointer;
+        }
+    }
+
+    .destination-name h3 {
+        font: var(--headLine2);
+        text-align: center;
+        margin: 0;
+    }
+
+    .destination-description p {
+        font: var(--headLine9);
+        max-inline-size: 40rem;
+        text-align: center;
+        margin: auto;
+        padding-block: var(--spacing8);
+    }
+
+    .destination-div {
+        border-block-start: var(--spacing13) solid rgba(255, 255, 255, 0.24);
+        display: flex;
+        justify-content: space-around;
+        max-inline-size: 40rem;
+        margin: auto;
+    }
+
+    .destination-distant h3 {
+        font: var(--headLine7);
+        text-align: center;
+    }
+
+    .destination-travel h3 {
+        font: var(--headLine7);
+        text-align: center;
+    }
+
+    #planetDistance {
+        font: var(--headLine6);
+    }
+
+    #planetTravel {
+        font: var(--headLine6);
+    }
+
+    @media screen and (min-width: 768px) {
+        .destination_planet {
+            inline-size: 18.75rem;
+            block-size: 18.75rem;
+        }
+
+        .destination_planet img {
+            inline-size: 100%;
+        }
+    }
+
+    @media screen and (min-width: 1440px) {
+        .destination-animated {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing3);
+            padding-block: var(--spacing2);
+        }
+        .destination_planet {
+            margin: 0;
+            inline-size: 30rem;
+            block-size: 30rem;
+        }
+
+        .destination_planet img {
+            inline-size: 100%;
+        }
+        .destination_info {
+            max-inline-size: 30rem;
+        }
+
+        .planet-tabs {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .destination-name h3 {
+            text-align: start;
+        }
+
+        .destination-description p {
+            text-align: start;
+        }
+
+        .destination-distant h3 {
+            text-align: start;
+        }
+
+        .destination-travel h3 {
+            text-align: start;
+        }
+
+
+    }
+</style>

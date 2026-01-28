@@ -1,0 +1,56 @@
+<div class="explore_mobile">
+    <h3>EXPLORE</h3>
+</div>
+
+<style>
+    .explore_mobile {
+        inline-size: 9rem;
+        block-size: 9rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--white);
+        border-radius: 6rem;
+        color: var(--blue900);
+        font: var(--headLine4);
+        margin-inline: auto;
+        margin-block-start: 5rem;
+        position: relative;
+        z-index: 1;
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    .explore_mobile::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(255, 255, 255, 0.6);
+        border-radius: inherit;
+        z-index: -1;
+
+        transform: scale(1);
+        opacity: 0;
+        transition:
+            transform 0.4s ease,
+            opacity 0.4s ease;
+    }
+
+    .explore_mobile:hover::after {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+
+    .explore_mobile h3 {
+        font: var(--headLine6);
+    }
+    @media screen and (min-width: 768px) {
+        .explore_mobile {
+            inline-size: 17rem;
+            block-size: 17rem;
+            border-radius: 10rem;
+            margin-block-start: 4rem;
+        }
+    }
+</style>

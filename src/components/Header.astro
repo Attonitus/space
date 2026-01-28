@@ -1,0 +1,188 @@
+---
+import logo from "../../public/assets/logo.png";
+import menu from "../../public/assets/menu.png";
+import close from "../../public/assets/close.svg";
+---
+
+<header class="header">
+    <a href="/">
+        <img class="logo" src={logo.src} width="40" alt="" />
+    </a>
+    <img
+        class="menu"
+        src={menu.src}
+        width="24"
+        height="21"
+        alt="jj"
+        id="menuBtn"
+    />
+
+    <nav class="mobile-menu" id="mobileMenu">
+        <div class="close-div">
+            <img
+                id="close"
+                class="close-image"
+                src={close.src}
+                width="20"
+                alt=""
+            />
+        </div>
+
+        <div class="mobile-menu-down">
+            <a href="/"><span class="menu-nav-span">00</span> HOME</a>
+            <a href="/destination"><span class="menu-nav-span">01</span> DESTINATION</a>
+            <a href="#"><span class="menu-nav-span">02</span> CREW</a>
+            <a href="#"><span class="menu-nav-span">03</span> TECHNOLOGY</a>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+
+    btn?.addEventListener("click", () => {
+        menu?.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e: any) => {
+        const btn = document.getElementById("menuBtn");
+        const menu = document.getElementById("mobileMenu");
+        const closeMenu = document.getElementById("close");
+
+        if (!menu?.contains(e.target) && !btn?.contains(e.target)) {
+            menu?.classList.remove("open");
+        }
+
+        if (closeMenu?.contains(e.target)) {
+            menu?.classList.remove("open");
+        }
+    });
+</script>
+
+<style>
+    .header {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--spacing8);
+        align-items: center;
+    }
+
+
+    .header img {
+        cursor: pointer;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 280px;
+
+        backdrop-filter: blur(40px);
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing3);
+        padding-block: var(--spacing8);
+
+        transform: translateX(100%);
+        transition: transform 0.4s ease;
+        z-index: 10;
+    }
+
+    .mobile-menu a {
+        color: white;
+        text-decoration: none;
+        font: var(--headLine9);
+        transition: border-inline-end 0.5s;
+    }
+
+    .mobile-menu a:hover {
+        border-inline-end: var(--spacing12) solid var(--white);
+    }
+
+    .menu-nav-span {
+        font-weight: bold;
+        font-weight: 900;
+    }
+
+    .mobile-menu.open {
+        transform: translateX(0%);
+    }
+
+    .mobile-menu-down {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing5);
+        padding-inline-start: var(--spacing6);
+    }
+
+    .close-div {
+        display: flex;
+        justify-content: flex-end;
+        padding-inline: var(--spacing8);
+    }
+
+    .close-image:hover {
+        cursor: pointer;
+    }
+
+    @media screen and (min-width: 768px) {
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding-inline: var(--spacing8);
+            align-items: normal;
+        }
+
+        .menu {
+            display: none;
+        }
+
+        .logo {
+            padding-inline-end: var(--spacing8);
+            padding-block-start: var(--spacing9);
+
+            block-size: 3rem;
+            inline-size: 3rem;
+        }
+
+        .mobile-menu {
+            flex: 1;
+            position: static;
+            transform: none;
+            height: auto;
+            width: auto;
+
+            padding: 0;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+            gap: var(--spacing6);
+            backdrop-filter: blur(90%);
+            margin-block-end: var(--spacing10);
+        }
+        .mobile-menu-down {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .mobile-menu-down a {
+            border-block-end: var(--spacing12) solid transparent;
+
+            padding-block: var(--spacing8);
+            transition: border-block-end 0.5s;
+            &:hover {
+                border-inline-end: none;
+
+                border-block-end: var(--spacing12) solid var(--white);
+            }
+        }
+
+        .close-div {
+            display: none;
+        }
+    }
+</style>

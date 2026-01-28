@@ -1,0 +1,53 @@
+---
+import DestinationContent from "../components/destination/DestinationContent.astro";
+import Header from "../components/Header.astro";
+import { destinations } from "../data/data";
+import BaseLayout from "../layout/BaseLayout.astro";
+
+const selectedPlanet = destinations[0];
+---
+
+<BaseLayout>
+    <Header />
+    <h3 class="pick-your">
+        <span class="number">01 </span>PICK YOUR DESTINATION
+    </h3>
+    <DestinationContent
+        image={selectedPlanet.image}
+        name={selectedPlanet.name}
+        description={selectedPlanet.description}
+        distance={selectedPlanet.distance}
+        travelTime={selectedPlanet.travelTime}
+    />
+</BaseLayout>
+
+<style>
+    body {
+        margin: 0;
+        font-family: var(--basefontFamily);
+        background-image: url("/backgrounds/destination.webp");
+        background-repeat: no-repeat;
+        background-size: cover;
+        
+        color: var(--white);
+    }
+
+    .pick-your {
+        font: var(--headLine5);
+        text-align: center;
+    }
+    .number {
+        font-weight: bold;
+        padding-inline-end: var(--spacing9);
+        color: var(--white);
+        font: var(--headLine5);
+        opacity: 25%;
+    }
+
+    @media screen and (min-width: 768px) {
+        .pick-your {
+            text-align: start;
+            padding-inline-start: var(--spacing6);
+        }
+    }
+</style>
